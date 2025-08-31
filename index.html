@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOUND NET - تجديد الاشتراك</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        .alert-card {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            padding: 40px;
+            text-align: center;
+            width: 100%;
+            border: 5px solid #6c63ff;
+            transition: transform 0.3s ease;
+        }
+        
+        .alert-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .warning-icon {
+            font-size: 70px;
+            margin-bottom: 25px;
+            color: #6c63ff;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .alert-title {
+            color: #4e54c8;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .alert-message {
+            font-size: 24px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .battery-icon {
+            font-size: 50px;
+            margin: 20px 0;
+            color: #6c63ff;
+        }
+        
+        .network-name {
+            font-family: 'Arial', sans-serif;
+            font-size: 38px;
+            font-weight: bold;
+            color: #4e54c8;
+            margin: 30px 0;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+            background: linear-gradient(45deg, #4e54c8, #8f94fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 8px;
+            border-radius: 8px;
+        }
+        
+        .emoji {
+            font-size: 35px;
+            margin: 0 5px;
+            vertical-align: middle;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .deadline {
+            background-color: #6c63ff;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 15px 0;
+            font-size: 20px;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .countdown-box {
+            background: #4e54c8;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 80px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .countdown-number {
+            font-size: 32px;
+            font-weight: bold;
+        }
+        
+        .countdown-label {
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .button {
+            display: inline-block;
+            background: #6c63ff;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 20px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
+            cursor: pointer;
+        }
+        
+        .button:hover {
+            background: #5a52d5;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.6);
+        }
+        
+        .social-icons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .social-icons a {
+            color: #4e54c8;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: #3a3f99;
+            transform: translateY(-3px);
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: white;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        .whatsapp-note {
+            background-color: rgba(76, 175, 80, 0.1);
+            border: 2px dashed #4CAF50;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            color: #333;
+        }
+        
+        @media (max-width: 600px) {
+            .alert-card {
+                padding: 25px;
+            }
+            
+            .alert-title {
+                font-size: 26px;
+            }
+            
+            .alert-message {
+                font-size: 20px;
+            }
+            
+            .network-name {
+                font-size: 28px;
+            }
+            
+            .countdown-box {
+                min-width: 60px;
+                padding: 10px;
+            }
+            
+            .countdown-number {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="alert-card">
+            <div class="warning-icon">💙</div>
+            <div class="alert-title">أحبائنا المشتركين</div>
+            <div class="alert-message">
+                الخدمة لها شروط واضحة:<br>
+                "جددوا الاشتراك… وإلا رح أختفي مثل البطارية بـ 1%"
+                <div class="battery-icon">🔋</div>
+                <span class="emoji">😊</span>
+            </div>
+            
+            <div class="deadline">الموعد النهائي: غداً الساعة 2 صباحاً</div>
+            
+            <div class="countdown">
+                <div class="countdown-box">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">ساعة</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">دقيقة</div>
+                </div>
+                <div class="countdown-box">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">ثانية</div>
+                </div>
+            </div>
+            
+            <a href="https://wa.me/+963969343497?text=أريد تجديد اشتراك FOUND NET" class="button">جدد الاشتراك الآن</a>
+            
+            <div class="network-name">ＦＯＵＮＤ_NET</div>
+            
+            <div class="whatsapp-note">
+                <i class="fab fa-whatsapp" style="color: #25D366; font-size: 24px;"></i>
+                سيتم توجيهك إلى واتسابنا عند النقر على زر التجديد
+            </div>
+            
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2023 FOUND NET - جميع الحقوق محفوظة</p>
+            <p>نحن هنا لخدمتكم على مدار الساعة</p>
+        </div>
+    </div>
+
+    <script>
+        // عداد تنازلي حتى الساعة 2 صباحاً من اليوم التالي
+        function updateCountdown() {
+            const now = new Date();
+            const tomorrow = new Date(now);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            tomorrow.setHours(2, 0, 0, 0); // الساعة 2 صباحاً
+            
+            const diff = tomorrow - now;
+            
+            // إذا انتهى الوقت، توقف عن العد
+            if (diff <= 0) {
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+            
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // تحديث العداد كل ثانية
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // التحديث الأولي
+        
+        // إضافة تأثير عند النقر على الزر
+        document.querySelector('.button').addEventListener('click', function() {
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 200);
+        });
+    </script>
+</body>
+</html>
